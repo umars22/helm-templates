@@ -1,0 +1,28 @@
+replicaCount: 3
+image:
+  repository: myorg/myservice
+  tag: "latest"
+  pullPolicy: IfNotPresent
+service:
+  type: ClusterIP
+  port: 8080
+  metricsPort: 9090
+ingress:
+  enabled: true
+  className: nginx
+  hosts:
+    - host: myservice.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+resources: {}
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+env: []
+serviceMonitor:
+  enabled: true
+  interval: 30s

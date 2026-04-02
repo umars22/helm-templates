@@ -1,0 +1,9 @@
+replicaCount: 2
+ingress:
+  hosts:
+    - host: stage.myservice.example.com
+      paths:
+        - path: /
+          pathType: Prefix
+serviceMonitor:
+  enabled: true
